@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+
+{% block title %}Catalogo Prodotti{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Catalogo Prodotti</h1>
+
+    <!-- Filtri categorie -->
+    <div class="mb-3">
+        <h5>Categorie</h5>
+        <ul class="list-inline">
+            <li class="list-inline-item"><a href="{% url 'prodotti:catalogo_prodotti' %}">Tutte</a></li>
+            {% for categoria in categorie %}
+            <li class="list-inline-item">
+                <a href="{% url 'prodotti:catalogo_prodotti' %}?categoria={{ categoria.slug }}">{{ categoria.nome }}</a>
+            </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+        {% for prodotto in prodotti %}
+        <div class="col">
+            <div class="card h-100">
+                <img src="{{ prodotto.immagini.first.file.url }}" class="card-img-top" alt="{{ prodotto.nome }}" />
+                <div class="card-body">
+                    <h5 class="card-title">{{ prodotto.nome }}</h5>
+                    <p class="card-text">{{ prodotto.descrizione|truncatewords:20 }}</p>
+                    <a href="{% url 'prodotti:dettaglio_prodotto' prodotto.slug %}" class="btn btn-primary">Dettagli</a>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <p>Nessun prodotto disponibile.</p>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

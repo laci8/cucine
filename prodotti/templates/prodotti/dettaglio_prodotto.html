@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Dettaglio prodotto - {{ prodotto.nome }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>{{ prodotto.nome }}</h1>
+
+    <div class="row">
+        <div class="col-md-6">
+            {% if immagini %}
+                <div id="carouselProdotto" class="carousel slide" data-bs-ride="carousel">
+                    <div class="carousel-inner">
+                        {% for immagine in immagini %}
+                            <div class="carousel-item {% if forloop.first %}active{% endif %}">
+                                <img src="{{ immagine.file.url }}" class="d-block w-100" alt="{{ prodotto.nome }}">
+                            </div>
+                        {% endfor %}
+                    </div>
+                    <button class="carousel-control-prev" type="button" data-bs-target="#carouselProdotto" data-bs-slide="prev">
+                        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Precedente</span>
+                    </button>
+                    <button class="carousel-control-next" type="button" data-bs-target="#carouselProdotto" data-bs-slide="next">
+                        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                        <span class="visually-hidden">Successivo</span>
+                    </button>
+                </div>
+            {% else %}
+                <img src="{% static 'img/default-product.png' %}" alt="Immagine prodotto non disponibile" class="img-fluid">
+            {% endif %}
+        </div>
+
+        <div class="col-md-6">
+            <h3>Descrizione</h3>
+            <p>{{ prodotto.descrizione }}</p>
+
+            <h4>Prezzo: € {{ prodotto.prezzo }}</h4>
+            {% if prodotto.disponibile %}
+                <span class="badge bg-success">Disponibile</span>
+            {% else %}
+                <span class="badge bg-danger">Non disponibile</span>
+            {% endif %}
+
+            <!-- Pulsante per aggiungere al carrello o altre azioni -->
+            <a href="#" class="btn btn-primary mt-3">Aggiungi al carrello</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

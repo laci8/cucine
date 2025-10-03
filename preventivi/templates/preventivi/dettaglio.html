@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+
+{% block title %}Dettaglio Preventivo #{{ preventivo.id }}{% endblock %}
+
+{% block content %}
+<div class="container">
+    <h1>Preventivo #{{ preventivo.id }}</h1>
+    <p><strong>Cliente:</strong> {{ preventivo.cliente }}</p>
+    <p><strong>Data Creazione:</strong> {{ preventivo.data_creazione|date:"d/m/Y H:i" }}</p>
+    <p><strong>Stato:</strong> {{ preventivo.get_stato_display }}</p>
+    <p><strong>Totale Stimato:</strong> € {{ preventivo.totale_stimato }}</p>
+
+    <h3>Voci Preventivo:</h3>
+    <ul>
+        {% for voce in preventivo.voci.all %}
+        <li>{{ voce.quantità }} x {{ voce.prodotto.nome }} - € {{ voce.prezzo_unitario_finale }}</li>
+        {% empty %}
+        <li>Nessuna voce associata.</li>
+        {% endfor %}
+    </ul>
+
+    <a href="{% url 'preventivi:pdf_reportlab' preventivo.pk %}" class="btn btn-secondary">Scarica PDF</a>
+</div>
+{% endblock %}

@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Elenco Preventivi{% endblock %}
+{% block content %}
+<div class="container">
+    <h1>Elenco Preventivi</h1>
+    <table class="table">
+        <thead>
+            <tr><th>ID</th><th>Cliente</th><th>Data</th><th>Stato</th><th>Totale</th><th>Azioni</th></tr>
+        </thead>
+        <tbody>
+            {% for preventivo in preventivi %}
+            <tr>
+                <td>{{ preventivo.id }}</td>
+                <td>{{ preventivo.cliente }}</td>
+                <td>{{ preventivo.data_creazione|date:"d/m/Y H:i" }}</td>
+                <td>{{ preventivo.get_stato_display }}</td>
+                <td>€ {{ preventivo.totale_stimato }}</td>
+                <td><a href="{% url 'preventivi:dettaglio' preventivo.pk %}">Dettaglio</a></td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="6">Nessun preventivo trovato.</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

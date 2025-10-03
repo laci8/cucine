@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+{% block title %}Form Preventivo{% endblock %}
+
+{% block content %}
+<h1>{% if form.instance.pk %}Modifica{% else %}Nuovo{% endif %} Preventivo</h1>
+
+<form method="post" novalidate>
+    {% csrf_token %}
+    {{ form.as_p }}
+
+    <h3>Voci Preventivo</h3>
+    {{ formset.management_form }}
+
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Prodotto</th>
+                <th>Quantità</th>
+                <th>Prezzo Unitario</th>
+                <th>Elimina</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for form in formset %}
+            <tr>
+                <td>{{ form.prodotto }}</td>
+                <td>{{ form.quantità }}</td>
+                <td>{{ form.prezzo_unitario_finale }}</td>
+                <td>
+                    {% if form.instance.pk %}
+                        {{ form.DELETE }}
+                    {% endif %}
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <button type="submit" class="btn btn-primary">Salva</button>
+</form>
+{% endblock %}
