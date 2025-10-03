@@ -57,7 +57,7 @@ MIDDLEWARE = [
 ]
 
 # URL Configuration
-# # 
+# # # 
 ROOT_URLCONF = 'negozio_cucine.urls'
 
 TEMPLATES = [
