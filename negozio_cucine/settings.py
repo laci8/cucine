@@ -56,6 +56,8 @@ MIDDLEWARE = [
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
 ]
 
+# URL Configuration
+
 ROOT_URLCONF = 'negozio_cucine.urls'
 
 TEMPLATES = [
